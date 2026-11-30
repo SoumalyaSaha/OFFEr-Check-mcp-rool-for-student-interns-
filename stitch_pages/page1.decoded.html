@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>OfferCheck — Your Offer, Under the Lens</title>
+<!-- Google Fonts: DM Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+          },
+          colors: {
+            cocoa: {
+              bg: '#fff8f6',
+              card: '#fff1eb',
+              surface: '#f1e4d3',
+              border: '#e6d5c8',
+              primary: '#5d3a29',
+              primaryHover: '#4a2d1f',
+              dark: '#2e1b12',
+              muted: '#7a5c4a',
+              caramel: '#c98a4b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Typography & Base Styles -->
+<style data-purpose="base-typography">
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #fff8f6;
+      color: #2e1b12;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#1E1410] text-[#FFF8F6]">
+<!-- BEGIN: MainHeader -->
+<header class="w-full border-b border-[#3d271e]">
+<div class="max-w-6xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
+<!-- Brand Logo & Name -->
+<a class="flex items-center gap-3 group" data-purpose="brand-logo" href="#">
+<div class="w-9 h-9 rounded-lg bg-[#c98a4b] flex items-center justify-center shadow-sm transition-colors text-white">
+<!-- Shield Check Icon -->
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-lg font-bold tracking-tight text-[#FFF8F6]">OfferCheck</span>
+</a>
+<!-- Language Switcher -->
+<nav aria-label="Language selector" class="flex items-center gap-3 text-sm font-medium" data-purpose="language-switcher"><button class="text-[#FFF8F6] font-semibold transition-colors" type="button">EN</button><span class="text-[#5d4033] select-none">|</span><button class="text-[#bca295] hover:text-[#FFF8F6] transition-colors" type="button">বাংলা</button></nav>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 flex items-center">
+<div class="max-w-6xl w-full mx-auto px-6 sm:px-10 py-12 lg:py-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<!-- BEGIN: HeroSection -->
+<section class="lg:col-span-6 flex flex-col justify-center" data-purpose="hero-copy">
+<!-- Eyebrow Label -->
+<div class="flex items-center gap-2.5 mb-5">
+<span class="w-2 h-2 rounded-full bg-cocoa-caramel inline-block"></span>
+<span class="text-xs font-bold tracking-[0.14em] uppercase text-cocoa-caramel">
+              YOUR OFFER, UNDER THE LENS
+            </span>
+</div>
+<!-- Main Headline -->
+<h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#FFF8F6] leading-[1.1] mb-6">
+            Got an offer?<br>
+<em class="italic font-semibold text-cocoa-caramel">Check it</em> before you<br>
+            trust it.
+          </h1>
+<!-- Supporting Subtext -->
+<p class="text-base sm:text-lg text-[#d5c3bc] leading-relaxed max-w-md mb-10">
+            Paste the message. We run an X-ray on the offer, the sender and the company.
+          </p>
+<!-- Reassurance Callout -->
+<div class="flex items-center gap-4" data-purpose="reassurance-callout"><div class="w-11 h-11 rounded-xl bg-[#2C1D16] border border-[#432d23] flex items-center justify-center shrink-0"><svg class="w-5 h-5 text-[#e5bfa9]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="text-sm leading-snug"><p class="text-[#d5c3bc]">Good opportunities don't ask you to rush.</p><p class="text-[#efbba4] font-medium mt-0.5">Take a breath. We'll take a look.</p></div></div><div class="mt-6 flex flex-wrap items-center gap-3 pt-2"><button type="button" class="text-xs font-semibold text-[#c98a4b] hover:text-[#e5bfa9] transition-colors inline-flex items-center gap-1.5 underline underline-offset-4 decoration-[#c98a4b]/50 hover:decoration-[#e5bfa9]"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>Try a sample offer</button><span class="text-[#5d4033] text-xs select-none">•</span><span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium text-[#D2BFA9] bg-[#20150F] border border-[#432d23] shadow-2xs">No login needed</span><span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium text-[#D2BFA9] bg-[#20150F] border border-[#432d23] shadow-2xs">Free for students</span></div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: OfferCheckCard -->
+<section class="lg:col-span-6" data-purpose="offer-check-card">
+<div class="bg-[#2C1D16] border border-[#432d23] rounded-2xl p-6 sm:p-8 shadow-sm">
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-4 mb-6">
+<div>
+<p class="text-[11px] font-bold tracking-[0.14em] uppercase text-cocoa-caramel mb-1.5">
+                  LET'S TAKE A LOOK
+                </p>
+<h2 class="text-2xl font-semibold text-[#FFF8F6] tracking-tight">
+                  Check an offer
+                </h2>
+</div>
+<!-- Privacy Pill Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium shrink-0 shadow-2xs" style="background: rgba(79, 122, 74, 0.18); border: 1px solid rgba(79, 122, 74, 0.35); color: rgb(136, 193, 130);"><svg class="w-3.5 h-3.5" style="color: #88C182;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Nothing is saved</span></div>
+</div>
+<!-- Segmented Tab Control -->
+<div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-xl bg-[#20150F] border border-[#432d23] mb-6" data-purpose="input-mode-tabs" role="tablist"><button aria-selected="true" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-medium bg-[#4a2e21] text-[#FFF8F6] border border-[#6b4432] shadow-xs transition-all" id="tab-paste" role="tab" type="button"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Paste text</span></button><button aria-selected="false" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-medium text-[#c4aca0] hover:text-[#FFF8F6] transition-all" id="tab-screenshot" role="tab" type="button"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Upload screenshot</span></button></div>
+<!-- Offer Check Form -->
+<form class="space-y-5" id="offer-check-form">
+<!-- Textarea Field -->
+<div>
+<label class="block text-xs font-medium text-[#d5c3bc] mb-2" for="offer-text" style="color: rgb(210, 191, 169);">
+                  Recruiter message or offer letter
+                </label>
+<textarea class="w-full rounded-xl bg-[#20150F] border border-[#432d23] px-4 py-3 text-sm text-[#FFF8F6] placeholder-[#8f7568] focus:border-[#c98a4b] focus:ring-1 focus:ring-[#c98a4b] resize-y" id="offer-text" placeholder="Paste the recruiter message or offer letter here..." rows="6" style="color: rgb(255, 248, 246); --placeholder-color: #D2BFA9;"></textarea>
+<div class="flex items-center justify-between mt-2 text-xs text-[#a89083]" style="color: rgb(210, 191, 169);">
+<span>Only used to check this offer</span>
+<span id="char-count">0 characters</span>
+</div>
+</div>
+<!-- Optional Metadata Inputs -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Recruiter Email -->
+<div>
+<label class="block text-xs font-medium text-[#d5c3bc] mb-2" for="recruiter-email" style="color: rgb(210, 191, 169);">
+                    Recruiter email (optional)
+                  </label>
+<div class="relative">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+<svg class="w-4 h-4 text-[#a89083]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<input class="w-full rounded-xl bg-[#20150F] border border-[#432d23] pl-10 pr-3.5 py-2.5 text-sm text-[#FFF8F6] placeholder-[#8f7568] focus:border-[#c98a4b] focus:ring-1 focus:ring-[#c98a4b]" id="recruiter-email" placeholder="name@company.com" type="email">
+</div>
+</div>
+<!-- Company Website -->
+<div>
+<label class="block text-xs font-medium text-[#d5c3bc] mb-2" for="company-website" style="color: rgb(210, 191, 169);">
+                    Company website (optional)
+                  </label>
+<div class="relative">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+<svg class="w-4 h-4 text-[#a89083]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<input class="w-full rounded-xl bg-[#20150F] border border-[#432d23] pl-10 pr-3.5 py-2.5 text-sm text-[#FFF8F6] placeholder-[#8f7568] focus:border-[#c98a4b] focus:ring-1 focus:ring-[#c98a4b]" id="company-website" placeholder="company.com" type="text">
+</div>
+</div>
+</div>
+<!-- Primary Submit Button -->
+<button class="w-full mt-2 bg-[#c98a4b] hover:bg-[#b57a3e] text-[#1E1410] font-bold text-sm py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md" type="submit">
+<span>Run X-ray</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</form>
+</div>
+</section>
+<!-- END: OfferCheckCard -->
+</div>
+</div>
+</main>
+<!-- END: MainContent -->
+<!-- Character Counter Script -->
+<script data-purpose="character-counter">
+    const offerTextarea = document.getElementById('offer-text');
+    const charCountDisplay = document.getElementById('char-count');
+
+    if (offerTextarea && charCountDisplay) {
+      offerTextarea.addEventListener('input', () => {
+        const count = offerTextarea.value.length;
+        charCountDisplay.textContent = `${count} ${count === 1 ? 'character' : 'characters'}`;
+      });
+    }
+  </script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>

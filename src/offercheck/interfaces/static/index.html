@@ -1,0 +1,646 @@
+<!doctype html>
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-container":"#573d2d","surface-container-low":"#fff1eb","on-primary-container":"#d5a48e","outline":"#83746e","surface-container-high":"#ffe2d7","on-primary-fixed":"#2f1406","on-secondary-container":"#78470b","surface-container-lowest":"#ffffff","on-error-container":"#93000a","primary-fixed-dim":"#efbba4","on-error":"#ffffff","on-secondary":"#ffffff","on-tertiary-container":"#cda893","tertiary-fixed-dim":"#e5bfa9","surface-dim":"#f6d3c4","inverse-on-surface":"#ffede6","surface":"#fff8f6","surface-container":"#ffeae1","background":"#fff8f6","on-secondary-fixed":"#2d1600","on-secondary-fixed-variant":"#6a3b00","surface-variant":"#ffdbcc","on-tertiary":"#ffffff","on-tertiary-fixed-variant":"#5c4130","tertiary":"#3f2718","secondary":"#875218","error":"#ba1a1a","primary":"#432415","primary-container":"#5d3a29","secondary-fixed-dim":"#feb874","primary-fixed":"#ffdbcc","on-surface-variant":"#51443f","inverse-primary":"#efbba4","surface-container-highest":"#ffdbcc","surface-bright":"#fff8f6","surface-tint":"#7c5543","tertiary-fixed":"#ffdbc8","error-container":"#ffdad6","inverse-surface":"#412b22","on-background":"#29170e","outline-variant":"#d5c3bc","on-primary":"#ffffff","secondary-container":"#feb874","on-surface":"#29170e","on-tertiary-fixed":"#2b1709","on-primary-fixed-variant":"#623e2d","secondary-fixed":"#ffdcbf"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"2rem","space-xl":"2.5rem","space-sm":"0.5rem","gutter":"1.5rem","margin-mobile":"1rem","gutter-mobile":"1rem"},fontFamily:{"display-lg":["DM Sans"],"headline-lg-mobile":["DM Sans"],"body-md":["DM Sans"],"headline-lg":["DM Sans"],"body-lg":["DM Sans"],"title-md":["DM Sans"],"headline-md":["DM Sans"],"label-lg":["DM Sans"],"label-md":["DM Sans"],"label-sm":["DM Sans"],"body-sm":["DM Sans"],"headline-sm":["DM Sans"]},fontSize:{"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-lg-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.01em",fontWeight:"700"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"title-md":["18px",{lineHeight:"26px",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-lg":["15px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"16px",letterSpacing:"0.03em",fontWeight:"600"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}]}}}};</script><title>OfferCheck — Your Offer, Under the Lens</title><style>
+[hidden]{display:none!important}
+:root{--cream:#FAF3EB;--latte:#F1E4D3;--border:#E0CDB5;--chocolate:#5D3A29;--text:#2E1B12;--secondary:#7A5C4A;--caramel:#C98A4B;--scam:#B3392F;--caution:#D98E04;--ok:#4F7A4A;--unknown:#A89484;--espresso:#1E1410;--card:#2C1D16}
+</style>
+<script>
+if (typeof tailwind !== 'undefined' && tailwind.config) {
+  tailwind.config.theme.extend.colors.cocoa={bg:'#fff8f6',card:'#fff1eb',surface:'#f1e4d3',border:'#e6d5c8',primary:'#5d3a29',primaryHover:'#4a2d1f',dark:'#2e1b12',muted:'#7a5c4a',caramel:'#c98a4b'};
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+</head><body><section id="home">
+<!-- BEGIN: MainHeader -->
+<header class="w-full border-b border-[#3d271e]">
+<div class="max-w-6xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
+<!-- Brand Logo & Name -->
+<a class="flex items-center gap-3 group" data-purpose="brand-logo" href="#">
+<div class="w-9 h-9 rounded-lg bg-[#c98a4b] flex items-center justify-center shadow-sm transition-colors text-white">
+<!-- Shield Check Icon -->
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-lg font-bold tracking-tight text-[#FFF8F6]">OfferCheck</span>
+</a>
+<!-- Language Switcher -->
+<nav aria-label="Language selector" class="flex items-center gap-3 text-sm font-medium" data-purpose="language-switcher"><button id="en" class="text-[#FFF8F6] font-semibold transition-colors" type="button">EN</button><span class="text-[#5d4033] select-none">|</span><button id="bn" class="text-[#bca295] hover:text-[#FFF8F6] transition-colors" type="button">বাংলা</button></nav>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 flex items-center">
+<div class="max-w-6xl w-full mx-auto px-6 sm:px-10 py-12 lg:py-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<!-- BEGIN: HeroSection -->
+<section class="lg:col-span-6 flex flex-col justify-center" data-purpose="hero-copy">
+<!-- Eyebrow Label -->
+<div class="flex items-center gap-2.5 mb-5">
+<span class="w-2 h-2 rounded-full bg-cocoa-caramel inline-block"></span>
+<span class="text-xs font-bold tracking-[0.14em] uppercase text-cocoa-caramel">
+              YOUR OFFER, UNDER THE LENS
+            </span>
+</div>
+<!-- Main Headline -->
+<h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#FFF8F6] leading-[1.1] mb-6">
+            Got an offer?<br>
+<em class="italic font-semibold text-cocoa-caramel">Check it</em> before you<br>
+            trust it.
+          </h1>
+<!-- Supporting Subtext -->
+<p class="text-base sm:text-lg text-[#d5c3bc] leading-relaxed max-w-md mb-10">
+            Paste the message. We run an X-ray on the offer, the sender and the company.
+          </p>
+<!-- Reassurance Callout -->
+<div class="flex items-center gap-4" data-purpose="reassurance-callout"><div class="w-11 h-11 rounded-xl bg-[#2C1D16] border border-[#432d23] flex items-center justify-center shrink-0"><svg class="w-5 h-5 text-[#e5bfa9]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="text-sm leading-snug"><p class="text-[#d5c3bc]">Good opportunities don't ask you to rush.</p><p class="text-[#efbba4] font-medium mt-0.5">Take a breath. We'll take a look.</p></div></div><div class="mt-6 flex flex-wrap items-center gap-3 pt-2"><button id="sample" type="button" class="text-xs font-semibold text-[#c98a4b] hover:text-[#e5bfa9] transition-colors inline-flex items-center gap-1.5 underline underline-offset-4 decoration-[#c98a4b]/50 hover:decoration-[#e5bfa9]"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>Try a sample offer</button><span class="text-[#5d4033] text-xs select-none">•</span><span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium text-[#D2BFA9] bg-[#20150F] border border-[#432d23] shadow-2xs">No login needed</span><span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium text-[#D2BFA9] bg-[#20150F] border border-[#432d23] shadow-2xs">Free for students</span></div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: OfferCheckCard -->
+<section class="lg:col-span-6" data-purpose="offer-check-card">
+<div class="bg-[#2C1D16] border border-[#432d23] rounded-2xl p-6 sm:p-8 shadow-sm">
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-4 mb-6">
+<div>
+<p class="text-[11px] font-bold tracking-[0.14em] uppercase text-cocoa-caramel mb-1.5">
+                  LET'S TAKE A LOOK
+                </p>
+<h2 class="text-2xl font-semibold text-[#FFF8F6] tracking-tight">
+                  Check an offer
+                </h2>
+</div>
+<!-- Privacy Pill Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium shrink-0 shadow-2xs" style="background: rgba(79, 122, 74, 0.18); border: 1px solid rgba(79, 122, 74, 0.35); color: rgb(136, 193, 130);"><svg class="w-3.5 h-3.5" style="color: #88C182;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Nothing is saved</span></div>
+</div>
+<!-- Segmented Tab Control -->
+<div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-xl bg-[#20150F] border border-[#432d23] mb-6" data-purpose="input-mode-tabs" role="tablist"><button aria-selected="true" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-medium bg-[#4a2e21] text-[#FFF8F6] border border-[#6b4432] shadow-xs transition-all" id="tab-paste" role="tab" type="button"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Paste text</span></button><button aria-selected="false" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-medium text-[#c4aca0] hover:text-[#FFF8F6] transition-all" id="tab-screenshot" role="tab" type="button"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Upload screenshot</span></button></div>
+<!-- Offer Check Form -->
+<div id="shotPane" hidden class="mb-6">
+  <label class="block text-xs font-medium text-[#d5c3bc] mb-2" for="shot">Screenshot (stays on your device)</label>
+  <input id="shot" type="file" accept="image/*" class="w-full text-xs text-[#D2BFA9] file:mr-3 file:rounded-lg file:border-0 file:bg-[#c98a4b] file:px-4 file:py-2 file:text-[#1E1410] file:font-bold">
+  <p id="ocrNote" class="text-[11px] text-[#D2BFA9] mt-2"></p>
+</div>
+<form class="space-y-5" id="offer-check-form">
+<!-- Textarea Field -->
+<div>
+<label class="block text-xs font-medium text-[#d5c3bc] mb-2" for="offer-text" style="color: rgb(210, 191, 169);">
+                  Recruiter message or offer letter
+                </label>
+<textarea class="w-full rounded-xl bg-[#20150F] border border-[#432d23] px-4 py-3 text-sm text-[#FFF8F6] placeholder-[#8f7568] focus:border-[#c98a4b] focus:ring-1 focus:ring-[#c98a4b] resize-y" id="offer-text" placeholder="Paste the recruiter message or offer letter here..." rows="6" style="color: rgb(255, 248, 246); --placeholder-color: #D2BFA9;"></textarea>
+<div class="flex items-center justify-between mt-2 text-xs text-[#a89083]" style="color: rgb(210, 191, 169);">
+<span>Only used to check this offer</span>
+<span id="char-count">0 characters</span>
+</div>
+</div>
+<!-- Optional Metadata Inputs -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Recruiter Email -->
+<div>
+<label class="block text-xs font-medium text-[#d5c3bc] mb-2" for="recruiter-email" style="color: rgb(210, 191, 169);">
+                    Recruiter email (optional)
+                  </label>
+<div class="relative">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+<svg class="w-4 h-4 text-[#a89083]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<input class="w-full rounded-xl bg-[#20150F] border border-[#432d23] pl-10 pr-3.5 py-2.5 text-sm text-[#FFF8F6] placeholder-[#8f7568] focus:border-[#c98a4b] focus:ring-1 focus:ring-[#c98a4b]" id="recruiter-email" placeholder="name@company.com" type="email">
+</div>
+</div>
+<!-- Company Website -->
+<div>
+<label class="block text-xs font-medium text-[#d5c3bc] mb-2" for="company-website" style="color: rgb(210, 191, 169);">
+                    Company website (optional)
+                  </label>
+<div class="relative">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+<svg class="w-4 h-4 text-[#a89083]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<input class="w-full rounded-xl bg-[#20150F] border border-[#432d23] pl-10 pr-3.5 py-2.5 text-sm text-[#FFF8F6] placeholder-[#8f7568] focus:border-[#c98a4b] focus:ring-1 focus:ring-[#c98a4b]" id="company-website" placeholder="company.com" type="text">
+</div>
+</div>
+</div>
+<!-- Primary Submit Button -->
+<button id="run" class="w-full mt-2 bg-[#c98a4b] hover:bg-[#b57a3e] text-[#1E1410] font-bold text-sm py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md" type="submit">
+<span>Run X-ray</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</form><div id="factsCard" hidden class="mt-6 rounded-2xl border border-[#432d23] bg-[#2C1D16] p-6">
+  <p class="text-xs font-bold uppercase tracking-wider text-cocoa-caramel mb-1">We read:</p>
+  <p class="text-[11px] text-[#D2BFA9] mb-4">Edit anything that looks wrong before running the X-ray.</p>
+  <div id="facts" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+  <button id="confirm" type="button" class="w-full mt-5 bg-[#c98a4b] hover:bg-[#b57a3e] text-[#1E1410] font-bold text-sm py-3.5 px-6 rounded-xl">Run with these details</button>
+</div>
+
+</div>
+</section>
+<!-- END: OfferCheckCard -->
+</div>
+</div>
+</main>
+<!-- END: MainContent -->
+<!-- Character Counter Script -->
+<script data-purpose="character-counter">
+    const offerTextarea = document.getElementById('offer-text');
+    const charCountDisplay = document.getElementById('char-count');
+
+    if (offerTextarea && charCountDisplay) {
+      offerTextarea.addEventListener('input', () => {
+        const count = offerTextarea.value.length;
+        charCountDisplay.textContent = `${count} ${count === 1 ? 'character' : 'characters'}`;
+      });
+    }
+  </script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></section><section id="report" style="display:none"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-6xl mx-auto px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-xl bg-tertiary-container flex items-center justify-center"><span class="material-symbols-outlined text-secondary-container text-[24px]">verified_user</span></div><span class="font-headline-sm text-headline-sm text-primary">OfferCheck</span></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-primary font-title-md"><a aria-current="page" class="transition-colors text-primary font-title-md" data-path="offer-verification" href="#">Verify Offer</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="scam-advisory-feed" href="#">Scam Advisory</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="protection-guide" href="#">Protection Guide</a></nav><div class="flex items-center gap-space-md"><div id="livePill" hidden class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-high rounded-full"><span class="w-2 h-2 rounded-full bg-[#4F7A4A] animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Live from your AI assistant</span></div><div class="flex items-center font-label-md text-label-md text-on-surface-variant px-space-xs"><button class="hover:text-primary transition-colors" type="button">EN</button><span class="mx-1 text-outline-variant">|</span><button class="hover:text-primary transition-colors" type="button">বাংলা</button></div></div></div></header><div class="w-full pt-20 bg-surface"><div class="max-w-6xl mx-auto px-gutter py-margin"><div class="flex flex-col w-full text-[#F5E9DA] font-['DM_Sans'] antialiased">
+<!-- PAGE WRAPPER: STRICT DARK ESPRESSO PALETTE -->
+<div class="w-full bg-[#1E1410] -mx-gutter px-gutter py-8 md:py-12 rounded-3xl">
+<div class="max-w-4xl mx-auto flex flex-col">
+<!-- 1. GLASSMORPHIC TRUST METER HERO CARD -->
+<div class="relative w-full mb-8 pt-4 pb-2 px-2 flex justify-center">
+<!-- Ambient Glowing Blobs Behind Glass -->
+<div class="absolute -top-6 left-1/4 w-72 h-72 rounded-full bg-[#C98A4B] opacity-25 filter blur-[55px] pointer-events-none"></div>
+<div class="absolute top-12 right-1/4 w-80 h-80 rounded-full bg-[#5D3A29] opacity-40 filter blur-[60px] pointer-events-none"></div>
+<div class="absolute bottom-0 left-1/3 w-64 h-64 rounded-full bg-[#C98A4B] opacity-20 filter blur-[50px] pointer-events-none"></div>
+<!-- Single Frosted Glass Card -->
+<div class="relative z-10 w-full max-w-2xl px-6 py-8 md:px-10 md:py-9 rounded-[24px] text-center" style="background: rgba(255, 248, 240, 0.12); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.4);">
+<!-- Metadata Tagline -->
+<div class="flex items-center justify-center gap-2 mb-4">
+<span class="inline-block w-2 h-2 rounded-full bg-[#B3392F] animate-pulse"></span>
+<span class="text-xs uppercase tracking-widest text-[#D2BFA9] font-semibold">ANALYSIS #CHK-8942-XRAY</span>
+<span class="text-[#D2BFA9]/60 text-xs">•</span>
+<span class="text-xs text-[#D2BFA9]">evaluated 1.2s ago</span>
+</div>
+<!-- Semicircle Risk Meter SVG Gauge -->
+<div class="relative w-full max-w-[340px] mx-auto flex flex-col items-center">
+<svg class="w-full h-auto overflow-visible select-none" viewbox="0 0 240 135">
+<!-- Semicircle Arc Segments (r=90, cx=120, cy=120) -->
+<!-- Left Arc: 0 to 45 deg (Scam Red) -->
+<path d="M 30 120 A 90 90 0 0 1 56.36 56.36" fill="none" stroke="#B3392F" stroke-linecap="round" stroke-width="16"></path>
+<!-- Middle Arc: 45 to 135 deg (Caution Amber) -->
+<path d="M 64 49 A 90 90 0 0 1 176 49" fill="none" stroke="#D98E04" stroke-width="16"></path>
+<!-- Right Arc: 135 to 180 deg (Olive OK) -->
+<path d="M 183.64 56.36 A 90 90 0 0 1 210 120" fill="none" stroke="#4F7A4A" stroke-linecap="round" stroke-width="16"></path>
+<!-- Gauge Legend Labels directly beneath arc edges -->
+<text fill="#B3392F" font-size="9" font-weight="700" text-anchor="start" x="24" y="134">Don't trust</text>
+<text fill="#D98E04" font-size="9" font-weight="700" text-anchor="middle" x="120" y="24">Be careful</text>
+<text fill="#4F7A4A" font-size="9" font-weight="700" text-anchor="end" x="216" y="134">Looks OK</text>
+<!-- Needle: Scaled for value 13 (Angle = 180 + (13/100 * 180) = 203.4 deg) -->
+<!-- Pivot point: cx=120, cy=120 -->
+<g id="needle" transform="rotate(-180, 120, 120)">
+<!-- Chocolate Needle body -->
+<polygon fill="#5D3A29" points="117,120 120,38 123,120"></polygon>
+<polygon fill="#C98A4B" points="118.5,120 120,34 121.5,120"></polygon>
+<!-- Center Pivot Pin -->
+<circle cx="120" cy="120" fill="#2C1D16" r="9"></circle>
+<circle cx="120" cy="120" fill="#C98A4B" r="5"></circle>
+</g>
+</svg>
+</div>
+<!-- Trust Score Numbers -->
+<div class="mt-2 flex flex-col items-center">
+<span class="text-xs uppercase tracking-widest text-[#D2BFA9] font-medium">Trust score</span>
+<div class="flex items-baseline justify-center gap-1.5 mt-0.5">
+<span id="score" class="text-6xl font-bold tracking-tight text-[#F5E9DA]">--</span>
+<span class="text-xl font-semibold text-[#D2BFA9]">/ 100</span>
+</div>
+</div>
+<!-- Verdict Badge -->
+<div class="mt-3.5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#B3392F]/20 border border-[#B3392F]">
+<span class="material-symbols-outlined text-[#B3392F] text-[18px]">warning</span>
+<span id="verdict" class="text-sm font-bold uppercase tracking-wider text-[#B3392F]">--</span>
+</div>
+<!-- Caption -->
+<p class="mt-3 text-xs text-[#D2BFA9] tracking-normal">Based on risk signals found. Not a guarantee.</p>
+</div>
+</div>
+<!-- 2. VOTE STRIP -->
+<div class="w-full bg-[#2C1D16] border border-[#3D2A20] rounded-2xl p-5 mb-6 shadow-md">
+<h2 id="tally" class="text-base md:text-lg font-bold text-[#F5E9DA] mb-4">Waiting for a report</h2>
+<div id="votes" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+<!-- 1. Money -->
+<div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#B3392F]/15 border border-[#B3392F]/40 text-[#B3392F]">
+<span class="material-symbols-outlined text-[19px]">payments</span>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-[#F5E9DA] truncate">Money</span>
+<span class="text-[11px] font-bold uppercase tracking-wider text-[#B3392F]">Flagged</span>
+</div>
+</div>
+<!-- 2. Sender -->
+<div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#B3392F]/15 border border-[#B3392F]/40 text-[#B3392F]">
+<span class="material-symbols-outlined text-[19px]">alternate_email</span>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-[#F5E9DA] truncate">Sender</span>
+<span class="text-[11px] font-bold uppercase tracking-wider text-[#B3392F]">Flagged</span>
+</div>
+</div>
+<!-- 3. Footprint -->
+<div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#A89484]/15 border border-[#A89484]/40 text-[#A89484]">
+<span class="material-symbols-outlined text-[19px]">domain</span>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-[#F5E9DA] truncate">Footprint</span>
+<span class="text-[11px] font-bold uppercase tracking-wider text-[#A89484]">Could not verify</span>
+</div>
+</div>
+<!-- 4. Offer quality -->
+<div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#B3392F]/15 border border-[#B3392F]/40 text-[#B3392F]">
+<span class="material-symbols-outlined text-[19px]">description</span>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-[#F5E9DA] truncate">Offer quality</span>
+<span class="text-[11px] font-bold uppercase tracking-wider text-[#B3392F]">Flagged</span>
+</div>
+</div>
+<!-- 5. Company X-ray -->
+<div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#B3392F]/15 border border-[#B3392F]/40 text-[#B3392F] col-span-2 sm:col-span-1">
+<span class="material-symbols-outlined text-[19px]">radar</span>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-[#F5E9DA] truncate">Company X-ray</span>
+<span class="text-[11px] font-bold uppercase tracking-wider text-[#B3392F]">Flagged</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. SCOREBOARD (Two side-by-side cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+<!-- Passed Card -->
+<div class="bg-[#2C1D16] border border-[#3D2A20] border-t-4 border-t-[#4F7A4A] rounded-2xl p-5 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#4F7A4A] text-[22px]">check_circle</span>
+<h3 class="text-base font-bold text-[#F5E9DA]">Passed Checks</h3>
+</div>
+<span class="text-xs font-bold px-2 py-0.5 rounded bg-[#4F7A4A]/20 text-[#4F7A4A]">2 items</span>
+</div>
+<ul id="passed" class="flex flex-col gap-3">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#4F7A4A] text-[18px] mt-0.5 shrink-0">check</span>
+<span class="text-sm text-[#F5E9DA]">Website reachable</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#4F7A4A] text-[18px] mt-0.5 shrink-0">check</span>
+<span class="text-sm text-[#F5E9DA]">SSL certificate active and valid</span>
+</li>
+</ul>
+</div>
+<!-- Flagged Card -->
+<div class="bg-[#2C1D16] border border-[#3D2A20] border-t-4 border-t-[#B3392F] rounded-2xl p-5 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#B3392F] text-[22px]">error</span>
+<h3 class="text-base font-bold text-[#F5E9DA]">Flagged Signals</h3>
+</div>
+<span class="text-xs font-bold px-2 py-0.5 rounded bg-[#B3392F]/20 text-[#B3392F]">4 items</span>
+</div>
+<ul id="flagged" class="flex flex-col gap-3">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#B3392F] text-[18px] mt-0.5 shrink-0">disabled_by_default</span>
+<span class="text-sm text-[#F5E9DA]">Asks for a fee</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#B3392F] text-[18px] mt-0.5 shrink-0">disabled_by_default</span>
+<span class="text-sm text-[#F5E9DA]">Free email sender (@gmail.com instead of corporate domain)</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#B3392F] text-[18px] mt-0.5 shrink-0">disabled_by_default</span>
+<span class="text-sm text-[#F5E9DA]">Company registered 9 days ago</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#B3392F] text-[18px] mt-0.5 shrink-0">disabled_by_default</span>
+<span class="text-sm text-[#F5E9DA]">Urgency pressure (demands payment in 24 hours)</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- 4. FIVE EXPANDABLE ACCORDION CARDS -->
+<div id="groups" class="flex flex-col mb-6">
+<!-- Accordion 1: OPEN - Money and data requests -->
+<div class="bg-[#2C1D16] border border-[#3D2A20] rounded-xl mb-4 overflow-hidden shadow-sm">
+<button class="w-full p-4 md:p-5 flex items-center justify-between text-left transition bg-[#2C1D16]" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron-icon').classList.toggle('rotate-180')" type="button">
+<div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+<span class="material-symbols-outlined text-[#C98A4B] text-[22px]">payments</span>
+<span class="font-bold text-base text-[#F5E9DA]">Money and data requests</span>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#B3392F]/20 text-[#B3392F] border border-[#B3392F]/40">Flagged</span>
+<span class="text-xs text-[#D2BFA9] hidden sm:inline-block">2 flags, 1 passed, 1 not verified</span>
+</div>
+<span class="material-symbols-outlined text-[#D2BFA9] text-[20px] transition-transform duration-200 rotate-180 chevron-icon">expand_more</span>
+</button>
+<div class="px-5 pb-5 pt-1 border-t border-[#3D2A20] flex flex-col gap-4">
+<!-- Findings Subsection -->
+<div>
+<div class="text-xs font-bold uppercase tracking-wider text-[#D2BFA9] mb-2.5">Findings</div>
+<div class="flex flex-col gap-2.5">
+<!-- Finding 1 -->
+<div class="p-3.5 rounded-lg bg-[#1E1410] border border-[#3D2A20] flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#B3392F] text-[#F5E9DA]">HIGH SEVERITY</span>
+<span class="text-sm font-semibold text-[#F5E9DA]">Mandatory Security Deposit Demand</span>
+</div>
+<p class="text-xs text-[#D2BFA9] pl-0.5">Demands ₹2,850 refundable equipment security fee before onboarding.</p>
+</div>
+<!-- Finding 2 -->
+<div class="p-3.5 rounded-lg bg-[#1E1410] border border-[#3D2A20] flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#D98E04] text-[#1E1410]">MEDIUM SEVERITY</span>
+<span class="text-sm font-semibold text-[#F5E9DA]">Unverified Bank Transfer Gateway</span>
+</div>
+<p class="text-xs text-[#D2BFA9] pl-0.5">Direct UPI / personal payment link provided in place of corporate gateway.</p>
+</div>
+</div>
+</div>
+<!-- Passed Subsection -->
+<div>
+<div class="text-xs font-bold uppercase tracking-wider text-[#D2BFA9] mb-2">Passed</div>
+<div class="p-3 rounded-lg bg-[#1E1410] border border-[#3D2A20] flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[#4F7A4A] text-[18px]">check_circle</span>
+<span class="text-xs text-[#F5E9DA]">No credit card or banking OTP request detected in initial prompt.</span>
+</div>
+</div>
+<!-- Could Not Verify Subsection -->
+<div>
+<div class="text-xs font-bold uppercase tracking-wider text-[#D2BFA9] mb-2">Could Not Verify</div>
+<div class="p-3 rounded-lg bg-[#1E1410] border border-[#3D2A20] flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#A89484] text-[18px] mt-0.5">info</span>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-[#F5E9DA]">Employment bond terms</span>
+<span class="text-xs text-[#D2BFA9]">Offer text does not contain explicit mention of service duration or penalty clause.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Accordion 2: COLLAPSED - Sender identity -->
+<div class="bg-[#2C1D16] border border-[#3D2A20] rounded-xl mb-4 overflow-hidden shadow-sm">
+<button class="w-full p-4 md:p-5 flex items-center justify-between text-left transition hover:bg-[#332219]" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron-icon').classList.toggle('rotate-180')" type="button">
+<div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+<span class="material-symbols-outlined text-[#C98A4B] text-[22px]">alternate_email</span>
+<span class="font-bold text-base text-[#F5E9DA]">Sender identity</span>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#B3392F]/20 text-[#B3392F] border border-[#B3392F]/40">Flagged</span>
+<span class="text-xs text-[#D2BFA9] hidden sm:inline-block">2 flags, 0 passed</span>
+</div>
+<span class="material-symbols-outlined text-[#D2BFA9] text-[20px] transition-transform duration-200 chevron-icon">expand_more</span>
+</button>
+<div class="px-5 pb-5 pt-1 border-t border-[#3D2A20] hidden flex flex-col gap-3">
+<div class="p-3.5 rounded-lg bg-[#1E1410] border border-[#3D2A20] flex flex-col gap-1">
+<span class="text-xs font-semibold text-[#F5E9DA]">Public Mailbox Provider</span>
+<span class="text-xs text-[#D2BFA9]">Email originated from generic domain (@gmail.com) rather than an official corporate domain.</span>
+</div>
+</div>
+</div>
+<!-- Accordion 3: COLLAPSED - Company footprint -->
+<div class="bg-[#2C1D16] border border-[#3D2A20] rounded-xl mb-4 overflow-hidden shadow-sm">
+<button class="w-full p-4 md:p-5 flex items-center justify-between text-left transition hover:bg-[#332219]" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron-icon').classList.toggle('rotate-180')" type="button">
+<div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+<span class="material-symbols-outlined text-[#C98A4B] text-[22px]">domain</span>
+<span class="font-bold text-base text-[#F5E9DA]">Company footprint</span>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#A89484]/20 text-[#A89484] border border-[#A89484]/40">Could not verify</span>
+<span class="text-xs text-[#D2BFA9] hidden sm:inline-block">0 flags, 1 passed, 2 not verified</span>
+</div>
+<span class="material-symbols-outlined text-[#D2BFA9] text-[20px] transition-transform duration-200 chevron-icon">expand_more</span>
+</button>
+<div class="px-5 pb-5 pt-1 border-t border-[#3D2A20] hidden flex flex-col gap-3">
+<div class="p-3.5 rounded-lg bg-[#1E1410] border border-[#3D2A20] flex items-center gap-2">
+<span class="material-symbols-outlined text-[#A89484] text-[18px]">info</span>
+<span class="text-xs text-[#D2BFA9]">Independent headquarters and physical address records were inconclusive.</span>
+</div>
+</div>
+</div>
+<!-- Accordion 4: COLLAPSED - Offer quality -->
+<div class="bg-[#2C1D16] border border-[#3D2A20] rounded-xl mb-4 overflow-hidden shadow-sm">
+<button class="w-full p-4 md:p-5 flex items-center justify-between text-left transition hover:bg-[#332219]" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron-icon').classList.toggle('rotate-180')" type="button">
+<div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+<span class="material-symbols-outlined text-[#C98A4B] text-[22px]">description</span>
+<span class="font-bold text-base text-[#F5E9DA]">Offer quality</span>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#B3392F]/20 text-[#B3392F] border border-[#B3392F]/40">Flagged</span>
+<span class="text-xs text-[#D2BFA9] hidden sm:inline-block">1 flag, 1 passed</span>
+</div>
+<span class="material-symbols-outlined text-[#D2BFA9] text-[20px] transition-transform duration-200 chevron-icon">expand_more</span>
+</button>
+<div class="px-5 pb-5 pt-1 border-t border-[#3D2A20] hidden flex flex-col gap-3">
+<div class="p-3.5 rounded-lg bg-[#1E1410] border border-[#3D2A20] flex flex-col gap-1">
+<span class="text-xs font-semibold text-[#F5E9DA]">Urgent Response Clause</span>
+<span class="text-xs text-[#D2BFA9]">Offer letter states employment offer expires in 24 hours unless fee is wired immediately.</span>
+</div>
+</div>
+</div>
+<!-- Accordion 5: PREVIEW / EXPANDED - Company X-ray -->
+<div class="bg-[#2C1D16] border border-[#3D2A20] rounded-xl mb-4 overflow-hidden shadow-sm">
+<div class="w-full p-4 md:p-5 flex items-center justify-between text-left bg-[#2C1D16]">
+<div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+<span class="material-symbols-outlined text-[#C98A4B] text-[22px]">radar</span>
+<span class="font-bold text-base text-[#F5E9DA]">Company X-ray</span>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#B3392F]/20 text-[#B3392F] border border-[#B3392F]/40">Flagged</span>
+<span class="text-xs text-[#D2BFA9] hidden sm:inline-block">1 flag, 1 passed, 2 not verified</span>
+</div>
+<span class="material-symbols-outlined text-[#D2BFA9] text-[20px] rotate-180">expand_more</span>
+</div>
+<div class="px-5 pb-5 pt-1 border-t border-[#3D2A20]">
+<!-- 4 Structured Inspection Tiles -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<!-- Tile 1: Registered -->
+<div class="p-3.5 rounded-lg bg-[#1E1410] border border-[#3D2A20] flex flex-col">
+<span class="text-[11px] font-semibold text-[#D2BFA9] uppercase tracking-wider">Registered</span>
+<span class="text-sm font-bold text-[#B3392F] mt-1">9 days ago</span>
+<span class="text-[10px] text-[#B3392F]/80 mt-0.5">High anomaly</span>
+</div>
+<!-- Tile 2: Status -->
+<div class="p-3.5 rounded-lg bg-[#1E1410] border border-[#3D2A20] flex flex-col">
+<span class="text-[11px] font-semibold text-[#D2BFA9] uppercase tracking-wider">Status</span>
+<span class="text-sm font-bold text-[#4F7A4A] mt-1">Active ROC</span>
+<span class="text-[10px] text-[#4F7A4A]/80 mt-0.5">Registry verified</span>
+</div>
+<!-- Tile 3: Funding (NOT red, in taupe) -->
+<div class="p-3.5 rounded-lg bg-[#1E1410] border border-[#3D2A20] flex flex-col">
+<span class="text-[11px] font-semibold text-[#D2BFA9] uppercase tracking-wider">Funding</span>
+<span class="text-sm font-bold text-[#A89484] mt-1">Not found</span>
+<span class="text-[10px] text-[#A89484]/80 mt-0.5">No public rounds</span>
+</div>
+<!-- Tile 4: Headcount (NOT red, in taupe) -->
+<div class="p-3.5 rounded-lg bg-[#1E1410] border border-[#3D2A20] flex flex-col">
+<span class="text-[11px] font-semibold text-[#D2BFA9] uppercase tracking-wider">Headcount</span>
+<span class="text-sm font-bold text-[#A89484] mt-1">Not found</span>
+<span class="text-[10px] text-[#A89484]/80 mt-0.5">No payroll records</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. NOTE CARD -->
+<div class="bg-[#241812] border-l-4 border-[#C98A4B] p-4 rounded-xl mb-8 flex items-start gap-3.5 shadow-sm">
+<span class="material-symbols-outlined text-[#C98A4B] text-[22px] mt-0.5 shrink-0">lightbulb</span>
+<div class="flex flex-col">
+<p class="text-sm font-semibold text-[#F5E9DA] leading-snug">
+            Company checks show the company exists, not that this offer came from them. Always verify the sender.
+          </p>
+<p class="text-xs text-[#D2BFA9] mt-1">
+            Bad actors frequently impersonate legitimate corporate entities using lookalike addresses, temporary mail forwarding, and unverified messaging channels.
+          </p>
+</div>
+</div>
+<!-- 6. VERIFY IT YOURSELF -->
+<div class="mb-8">
+<div class="mb-4">
+<h3 class="text-lg font-bold text-[#F5E9DA]">Verify It Yourself</h3>
+<p class="text-xs text-[#D2BFA9] mt-0.5">Direct official portals for independent due diligence</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+<!-- Button 1 -->
+<a id="mca" class="bg-[#2C1D16] hover:bg-[#38251D] border border-[#3D2A20] rounded-xl p-4 text-[#F5E9DA] flex items-center justify-between transition-colors group" href="https://www.mca.gov.in" rel="noopener noreferrer" target="_blank">
+<span class="text-xs font-semibold">Search company on MCA21</span>
+<span class="material-symbols-outlined text-[#D2BFA9] group-hover:text-[#C98A4B] text-[18px]">open_in_new</span>
+</a>
+<!-- Button 2 -->
+<a id="official" class="bg-[#2C1D16] hover:bg-[#38251D] border border-[#3D2A20] rounded-xl p-4 text-[#F5E9DA] flex items-center justify-between transition-colors group" href="#" rel="noopener noreferrer" target="_blank">
+<span class="text-xs font-semibold">Open company's official site</span>
+<span class="material-symbols-outlined text-[#D2BFA9] group-hover:text-[#C98A4B] text-[18px]">open_in_new</span>
+</a>
+<!-- Button 3 -->
+<a class="bg-[#2C1D16] hover:bg-[#38251D] border border-[#3D2A20] rounded-xl p-4 text-[#F5E9DA] flex items-center justify-between transition-colors group" href="https://cybercrime.gov.in" rel="noopener noreferrer" target="_blank">
+<span class="text-xs font-semibold">Report on cybercrime.gov.in</span>
+<span class="material-symbols-outlined text-[#D2BFA9] group-hover:text-[#C98A4B] text-[18px]">open_in_new</span>
+</a>
+</div>
+<!-- Primary CTA: Check another offer -->
+<div class="w-full flex justify-center">
+<button id="again" class="w-full sm:w-auto bg-[#C98A4B] hover:brightness-105 active:scale-95 text-[#1E1410] font-bold text-sm py-3.5 px-8 rounded-xl transition duration-150 flex items-center justify-center gap-2 shadow-md" type="button">
+<span class="material-symbols-outlined text-[20px]">document_scanner</span>
+<span>Check another offer</span>
+</button>
+</div>
+</div>
+<!-- 7. CONCLUSION BAR -->
+<div class="w-full bg-[#2C1D16] border border-[#3D2A20] border-l-[6px] border-l-[#B3392F] rounded-xl p-5 flex items-center gap-4 shadow-lg">
+<div class="w-10 h-10 rounded-full bg-[#B3392F]/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#B3392F] text-[24px]">gpp_bad</span>
+</div>
+<div class="flex-1 min-w-0">
+<p id="conclusion" class="text-base sm:text-lg font-bold text-[#F5E9DA] leading-snug">
+            Don't pay, don't share documents, and don't reply. This offer asks for a fee.
+          </p>
+</div>
+</div>
+</div>
+</div>
+</div></div></div><footer class="w-full bg-surface-container-low py-space-xl"><div class="max-w-6xl mx-auto px-gutter flex flex-col items-center justify-center text-center gap-space-xs"><p class="font-label-lg text-label-lg text-on-surface">OfferCheck flags risk signals. It cannot certify an offer as genuine.</p><p class="font-body-sm text-body-sm text-on-surface-variant">Dedicated to protecting students and job seekers from recruitment fraud.</p></div></footer></section><div id="toast" hidden class="fixed left-1/2 bottom-6 z-50 -translate-x-1/2 rounded-xl bg-[#c98a4b] px-5 py-3 text-sm font-bold text-[#1E1410] shadow-lg">New report</div>
+<div id="loading" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1410]/85 text-[#F5E9DA]"><div class="text-center"><p class="text-lg font-bold mb-3">Running the X-ray…</p><p class="text-sm text-[#D2BFA9]">Money · Sender · Footprint · Quality · Company X-ray</p></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const SAMPLE = "Congratulations! You are selected for Data Entry Executive. Salary 85000 per month. Pay a refundable registration fee of Rs 1500 within 24 hours. Send your OTP and bank details on WhatsApp only. No interview required. 100% job guarantee!";
+const VOTE_LABEL={scam:'Flagged',risky:'Caution',ok:'Clear',abstain:'Could not verify'};
+const GROUPS={money:'Money',identity:'Sender',footprint:'Footprint',quality:'Offer quality',company_xray:'Company X-ray'};
+const VOTE_STYLE={
+  scam:'bg-[#B3392F]/15 border-[#B3392F]/40 text-[#B3392F]',
+  risky:'bg-[#D98E04]/15 border-[#D98E04]/40 text-[#D98E04]',
+  ok:'bg-[#4F7A4A]/15 border-[#4F7A4A]/40 text-[#4F7A4A]',
+  abstain:'bg-[#A89484]/15 border-[#A89484]/40 text-[#A89484]'
+};
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function color(v){if(v==='Likely Scam')return'#B3392F';if(v==='Suspicious')return'#D98E04';if(v==='Looks OK')return'#4F7A4A';return'#A89484';}
+function setLang(l){document.documentElement.lang=l;const en=$('en'),bn=$('bn');if(en)en.className=l==='en'?'text-[#FFF8F6] font-semibold transition-colors':'text-[#bca295] hover:text-[#FFF8F6] transition-colors';if(bn)bn.className=l==='bn'?'text-[#FFF8F6] font-semibold transition-colors':'text-[#bca295] hover:text-[#FFF8F6] transition-colors';}
+if($('en'))$('en').onclick=()=>setLang('en');if($('bn'))$('bn').onclick=()=>setLang('bn');
+
+if($('tab-paste'))$('tab-paste').onclick=()=>{if($('shotPane'))$('shotPane').hidden=true;};
+if($('tab-screenshot'))$('tab-screenshot').onclick=()=>{if($('shotPane'))$('shotPane').hidden=false;};
+if($('sample'))$('sample').onclick=()=>{$('offer-text').value=SAMPLE;$('offer-text').dispatchEvent(new Event('input'));};
+
+if($('shot'))$('shot').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  $('ocrNote').textContent='Reading on your device…';
+  try{
+    if(typeof Tesseract==='undefined')throw new Error('unavailable');
+    const {data}=await Tesseract.recognize(file,'eng');const text=(data.text||'').trim();
+    if(text.length<20){$('ocrNote').textContent="We couldn't read this, try pasting the text.";return;}
+    $('offer-text').value=text;$('offer-text').dispatchEvent(new Event('input'));
+    $('ocrNote').textContent='Read on your device. Check the text before running.';
+  }catch(_){$('ocrNote').textContent="We couldn't read this, try pasting the text.";}
+};
+
+async function post(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok){let d={};try{d=await r.json()}catch(e){}throw new Error(d.detail||'Request failed');}return r.json();}
+
+const LABELS={company:'Company',sender_email:'Recruiter email',domain:'Website',role:'Role',salary:'Salary',claimed_years:'Years claimed',claimed_employees:'Employees claimed',fee_words:'Payment words'};
+function showFacts(data){
+  if(!$('factsCard'))return;
+  $('facts').innerHTML='';
+  Object.keys(LABELS).forEach(key=>{
+    const label=document.createElement('label');label.className='block text-xs font-medium text-[#d5c3bc] mb-2';label.textContent=LABELS[key];
+    const input=document.createElement('input');input.type='text';input.dataset.key=key;input.value=data[key]??'';
+    input.className='w-full rounded-xl bg-[#20150F] border border-[#432d23] px-4 py-2.5 text-sm text-[#FFF8F6]';
+    $('facts').append(label,input);
+  });
+  $('factsCard').hidden=false;$('factsCard').scrollIntoView({behavior:'smooth'});
+}
+if($('offer-check-form'))$('offer-check-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const text=$('offer-text').value.trim();const overrides={};
+  if($('recruiter-email').value.trim())overrides.sender_email=$('recruiter-email').value.trim();
+  if($('company-website').value.trim())overrides.domain=$('company-website').value.trim().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];
+  if(!text&&!Object.keys(overrides).length){alert('Paste an offer or add a sender email / website.');return;}
+  try{const d=await post('/extract',{text,overrides});showFacts(d.facts);}catch(err){alert(err.message);}
+});
+if($('confirm'))$('confirm').onclick=async()=>{
+  const cleaned={};document.querySelectorAll('#facts input').forEach(i=>{const v=i.value.trim();if(v)cleaned[i.dataset.key]=v;});
+  await withLoading(async()=>{
+    try{const r=await post('/analyze',{text:$('offer-text').value.trim(),facts:cleaned});render(r);}catch(err){alert(err.message);}
+  });
+};
+function withLoading(fn){
+  const overlay=$('loading');if(overlay)overlay.hidden=false;
+  return Promise.resolve().then(fn).finally(()=>{if(overlay)overlay.hidden=true;});
+}
+if($('again'))$('again').onclick=()=>{if($('report'))$('report').style.display='none';if($('home'))$('home').style.display='block';window.scrollTo(0,0);};
+
+function chip(label,vote,icon){
+  const style=VOTE_STYLE[vote]||VOTE_STYLE.abstain;
+  return `<div class="flex items-center gap-2 px-3 py-2.5 rounded-xl border ${style}"><span class="material-symbols-outlined text-[19px]">${icon}</span><div class="flex flex-col min-w-0"><span class="text-xs font-semibold text-[#F5E9DA] truncate">${esc(label)}</span><span class="text-[11px] font-bold uppercase tracking-wider">${esc(VOTE_LABEL[vote]||'Could not verify')}</span></div></div>`;
+}
+function render(r){
+  if($('home'))$('home').style.display='none';if($('report'))$('report').style.display='block';
+  const score=r.trust_score??0;
+  if($('score'))$('score').textContent=score;
+  if($('verdict')){$('verdict').textContent=r.verdict||'';$('verdict').style.color=color(r.verdict);}
+  if($('needle'))$('needle').setAttribute('transform',`rotate(${-180+score*1.8}, 120, 120)`);
+  if($('tally'))$('tally').textContent=(r.tally||'')+' offer';
+  const icons={money:'payments',identity:'alternate_email',footprint:'domain',quality:'description',company_xray:'radar'};
+  if($('votes'))$('votes').innerHTML=Object.entries(GROUPS).map(([k,l])=>chip(l,(r.votes||{})[k]||'abstain',icons[k])).join('');
+  const pass=(r.passed_checks||[]).map(x=>`<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[#4F7A4A] text-[18px] mt-0.5 shrink-0">check</span><span class="text-sm text-[#F5E9DA]">${esc(x.reason)}</span></li>`).join('');
+  if($('passed'))$('passed').innerHTML=pass||'<li class="text-xs text-[#A89484]">None verified</li>';
+  const flags=(r.flags||[]).map(x=>`<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[#B3392F] text-[18px] mt-0.5 shrink-0">disabled_by_default</span><span class="text-sm text-[#F5E9DA]">${esc(x.reason)}</span></li>`).join('');
+  if($('flagged'))$('flagged').innerHTML=flags||'<li class="text-xs text-[#A89484]">None found</li>';
+  const sections=Object.entries(GROUPS).map(([key,label])=>{
+    const s=(r.xray_report||{})[key]||{vote:'abstain',findings:[],passed:[],could_not_verify:[]};
+    const style=VOTE_STYLE[s.vote]||VOTE_STYLE.abstain;
+    const findings=(s.findings||[]).map(f=>`<div class="p-3.5 rounded-lg bg-[#1E1410] border border-[#3D2A20]"><div class="flex items-center gap-2"><span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded ${f.severity==='high'?'bg-[#B3392F] text-[#F5E9DA]':f.severity==='medium'?'bg-[#D98E04] text-[#1E1410]':'bg-[#A89484] text-[#F5E9DA]'}">${esc(f.severity)}</span><span class="text-sm font-semibold text-[#F5E9DA]">${esc(f.name)}</span></div><p class="text-xs text-[#D2BFA9] mt-1">${esc(f.reason)}</p></div>`).join('')||'<div class="text-xs text-[#A89484]">None</div>';
+    const passed=(s.passed||[]).map(f=>`<div class="p-3 rounded-lg bg-[#1E1410] border border-[#3D2A20] text-xs text-[#F5E9DA]">✓ ${esc(f.reason)}</div>`).join('')||'<div class="text-xs text-[#A89484]">None</div>';
+    const unknown=(s.could_not_verify||[]).map(f=>`<div class="p-3 rounded-lg bg-[#1E1410] border border-[#3D2A20] text-xs text-[#D2BFA9]">${esc(f.reason)}</div>`).join('')||'<div class="text-xs text-[#A89484]">None</div>';
+    let mini='';
+    if(key==='company_xray'){
+      const c=s.card||{};mini='<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">'+Object.entries(c).map(([k,v])=>`<div class="p-3.5 rounded-lg bg-[#1E1410] border border-[#3D2A20]"><span class="text-[11px] font-semibold text-[#D2BFA9] uppercase tracking-wider">${esc(k)}</span><div class="text-sm font-bold mt-1 ${String(v)==='Not found'?'text-[#A89484]':'text-[#F5E9DA]'}">${esc(v)}</div></div>`).join('')+'</div>';
+    }
+    return `<div class="bg-[#2C1D16] border border-[#3D2A20] rounded-xl mb-4 overflow-hidden shadow-sm"><button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="w-full p-4 md:p-5 flex items-center justify-between text-left"><div class="flex flex-wrap items-center gap-2.5"><span class="material-symbols-outlined text-[#C98A4B] text-[22px]">${icons[key]}</span><span class="font-bold text-base text-[#F5E9DA]">${esc(label)}</span><span class="text-xs font-bold px-2 py-0.5 rounded-full border ${style}">${esc(VOTE_LABEL[s.vote]||'Could not verify')}</span></div><span class="material-symbols-outlined text-[#D2BFA9]">expand_more</span></button><div class="px-5 pb-5 pt-1 border-t border-[#3D2A20] hidden flex flex-col gap-4">${mini}<div><div class="text-xs font-bold uppercase tracking-wider text-[#D2BFA9] mb-2">Findings</div><div class="flex flex-col gap-2.5">${findings}</div></div><div><div class="text-xs font-bold uppercase tracking-wider text-[#D2BFA9] mb-2">Passed</div>${passed}</div><div><div class="text-xs font-bold uppercase tracking-wider text-[#D2BFA9] mb-2">Could Not Verify</div>${unknown}</div></div></div>`;
+  }).join('');
+  if($('groups'))$('groups').innerHTML=sections;
+  const site=(r.verify_links||[]).find(x=>String(x.label).startsWith('Official site'));if($('official')&&site)$('official').href=site.url;
+  if($('conclusion'))$('conclusion').textContent=(r.conclusion||'')+' '+(r.disclaimer||'');
+  window.scrollTo(0,0);
+}
+function showToast(msg){const el=$('toast');if(!el)return;el.textContent=msg;el.classList.remove('hidden');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.add('hidden'),2600);}
+function showLive(on){const el=$('livePill');if(el)el.hidden=!on;}
+function showReport(r){render(r);showLive(true);}
+function b64urlDecode(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes;}
+function decodeShare(){const m=location.hash.match(/[#&]r=([^&]+)/);if(!m||typeof pako==='undefined')return null;try{return JSON.parse(new TextDecoder().decode(pako.inflate(b64urlDecode(m[1]))));}catch(e){return null;}}
+function openLive(){const src=new EventSource('/events');src.addEventListener('report',e=>{try{const m=JSON.parse(e.data);showReport(m.report||m);showToast('New report');}catch(_){}});}
+function initLive(){
+  const shared=decodeShare();if(shared){showReport(shared);return;}
+  const path=location.pathname;
+  if(path==='/live'){openLive();return;}
+  if(path.startsWith('/report/')){const id=path.split('/').pop();fetch('/api/report/'+encodeURIComponent(id)).then(x=>x.ok?x.json():null).then(j=>{if(j)showReport(j);});}
+}
+setLang('en');
+window.addEventListener('DOMContentLoaded',initLive);
+</script></body></html>

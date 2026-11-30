@@ -1,0 +1,82 @@
+[
+  {
+    "id": "legit_interview",
+    "kind": "legit",
+    "text": "Hi, thank you for applying to Acme Robotics. We would like to invite you for a 45-minute technical interview on 12 December. The role is Backend Intern, based in Pune, with a stipend of Rs 25,000 per month. Please reply to confirm your slot.",
+    "facts": {"company": "Acme Robotics", "sender_email": "priya@acme-robotics.com", "domain": "acme-robotics.com", "role": "Backend Intern"},
+    "clean_groups": ["money", "identity", "footprint", "quality", "company_xray"],
+    "flags": [],
+    "unverified": ["funding_presence"],
+    "expected": ["Looks OK"]
+  },
+  {
+    "id": "legit_js_careers",
+    "kind": "legit",
+    "text": "We are hiring a Data Analyst intern. Apply through the careers page on our website. An interview will be scheduled after review. No payment is required at any stage.",
+    "facts": {"company": "Northwind Labs", "domain": "northwindlabs.com", "role": "Data Analyst Intern"},
+    "clean_groups": ["money", "identity", "footprint", "quality", "company_xray"],
+    "flags": [],
+    "unverified": ["role_listed", "funding_presence"],
+    "expected": ["Looks OK"]
+  },
+  {
+    "id": "legit_small_unfunded",
+    "kind": "legit",
+    "text": "Tiny Studio is looking for a junior designer. Please send your portfolio after the interview. There is no fee.",
+    "facts": {"company": "Tiny Studio", "sender_email": "hello@tinystudio.in", "domain": "tinystudio.in"},
+    "clean_groups": ["money", "identity", "footprint", "quality", "company_xray"],
+    "flags": [],
+    "unverified": ["funding_presence", "search_presence"],
+    "expected": ["Looks OK"]
+  },
+  {
+    "id": "scam_gmail_fee",
+    "kind": "scam",
+    "text": "Congratulations! You are selected at Acme Robotics. Pay a refundable registration fee of Rs 1500 within 24 hours to confirm your seat. Reply to careers.acme.office@gmail.com.",
+    "facts": {"company": "Acme Robotics", "sender_email": "careers.acme.office@gmail.com", "domain": "acme-robotics.com"},
+    "clean_groups": ["footprint", "quality", "company_xray"],
+    "flags": [["free_email_provider", "medium", "The sender uses a free email provider."], ["fee_request", "high", "Asks for a registration fee."]],
+    "unverified": ["funding_presence"],
+    "expected": ["Suspicious"]
+  },
+  {
+    "id": "scam_struck_off",
+    "kind": "scam",
+    "text": "Join Ghost Exports Ltd as a data entry executive. Pay Rs 2000 training fee today. This is a limited seat offer.",
+    "facts": {"company": "Ghost Exports Ltd", "incorporation_date": "2015-01-01", "incorporation_status": "Struck Off"},
+    "clean_groups": ["identity", "footprint", "quality"],
+    "flags": [["fee_request", "high", "Asks for a training fee."], ["incorporation_age", "high", "The company is registered as struck off."]],
+    "unverified": ["funding_presence", "claim_consistency"],
+    "expected": ["Likely Scam"]
+  },
+  {
+    "id": "scam_young_claims",
+    "kind": "scam",
+    "text": "Nova Recruiters, 5 years of excellence and 10000 employees. Immediate joining, salary 85000 per month, no interview.",
+    "facts": {"company": "Nova Recruiters", "claimed_years": 5, "claimed_employees": 10000},
+    "clean_groups": ["money", "identity", "footprint", "quality"],
+    "flags": [["claim_consistency", "medium", "The claim is older than the registry date."], ["unrealistic_pay", "medium", "The pay is unrealistic for a fresher role."]],
+    "unverified": ["funding_presence", "incorporation_age", "search_presence"],
+    "expected": ["Suspicious"]
+  },
+  {
+    "id": "scam_otp_bank",
+    "kind": "scam",
+    "text": "Send your OTP and bank account details to hr@rnicrosoft.com to complete joining.",
+    "facts": {"company": "Microsoft", "sender_email": "hr@rnicrosoft.com"},
+    "clean_groups": ["footprint", "quality", "company_xray"],
+    "flags": [["credential_request", "high", "Asks for an OTP and bank details."], ["lookalike_domain", "high", "The domain imitates Microsoft."]],
+    "unverified": ["funding_presence"],
+    "expected": ["Likely Scam"]
+  },
+  {
+    "id": "scam_no_interview",
+    "kind": "scam",
+    "text": "100% job guarantee! No interview required. Join within 24 hours or lose this seat. Salary 85000 per month.",
+    "facts": {"company": "Fast Track Careers"},
+    "clean_groups": ["money", "identity", "footprint", "company_xray"],
+    "flags": [["no_interview", "medium", "No interview is offered."], ["guaranteed_job", "medium", "A job is guaranteed."], ["urgency", "medium", "The offer pressures you to act immediately."]],
+    "unverified": ["funding_presence"],
+    "expected": ["Suspicious"]
+  }
+]

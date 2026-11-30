@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+
+# Secrets
+.env
+.env.local
+.stitch-key
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS
+.DS_Store
+Thumbs.db
