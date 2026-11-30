@@ -1,0 +1,63 @@
+{
+  "test_name": "Google with company-owned sender domain",
+  "tested_on": "2026-11-30",
+  "facts_used": {
+    "company": "Google",
+    "sender_domain": "google.com",
+    "domain": "google.com"
+  },
+  "trust_score": 100,
+  "verdict": "Looks OK",
+  "tally": "0 of 2 groups flagged this",
+  "votes": {
+    "money": "abstain",
+    "identity": "ok",
+    "footprint": "ok",
+    "quality": "abstain",
+    "company_xray": "abstain"
+  },
+  "flags": [],
+  "passed_checks": [
+    { "name": "free_email_provider", "reason": "Sent from a company-owned domain." },
+    { "name": "mx_records", "reason": "The sender domain publishes mail servers." },
+    { "name": "domain_age", "reason": "The domain is about 29 years old." },
+    { "name": "lookalike_domain", "reason": "The sender domain matches the company name." },
+    { "name": "site_reachable", "reason": "The website responded (HTTP 200)." },
+    { "name": "site_identity", "reason": "The website names the company the offer claims." },
+    { "name": "careers_page", "reason": "A careers page exists at https://google.com/careers." },
+    { "name": "search_presence", "reason": "Public search finds the company online." }
+  ],
+  "unverified_checks": [
+    { "name": "incorporation_age", "reason": "no incorporation date available; set OPENCORPORATES_KEY or pass one in" },
+    { "name": "claim_consistency", "reason": "no incorporation date to compare the claims against" },
+    { "name": "funding_presence", "reason": "no funding data available; being unfunded is not a risk signal" }
+  ],
+  "sources_checked": [
+    "unstop.com",
+    "www.linkedin.com",
+    "ca.linkedin.com",
+    "www.naukri.com",
+    "www.indeed.com",
+    "www.glassdoor.co.in",
+    "image4.glassdoor.co.in",
+    "www.zoominfo.com",
+    "myalphafund.com",
+    "www.owler.com",
+    "www.cbinsights.com",
+    "aifunding.me",
+    "countly.net",
+    "www.makerstations.io",
+    "sqmagazine.co.uk",
+    "reveliolabs.com",
+    "www.reveliolabs.com"
+  ],
+  "xray_card": {
+    "registered": "Not found",
+    "status": "Not found",
+    "funding": "Not found",
+    "headcount": "Not found"
+  },
+  "text_meter": "Trust: 100/100 [##########] LOOKS OK",
+  "conclusion": "No major warning signs found, but verify the sender and company before sharing documents.",
+  "disclaimer": "OfferCheck flags risk signals. It cannot certify an offer as genuine."
+}

@@ -1,0 +1,67 @@
+{
+  "test_name": "Sapphire iQ with company-owned sender domain",
+  "tested_on": "2026-11-30",
+  "facts_used": {
+    "company": "Sapphire iQ",
+    "sender_domain": "sapphireiq.in",
+    "domain": "sapphireiq.in"
+  },
+  "trust_score": 65,
+  "verdict": "Suspicious",
+  "tally": "2 of 2 groups flagged this",
+  "votes": {
+    "money": "abstain",
+    "identity": "risky",
+    "footprint": "risky",
+    "quality": "abstain",
+    "company_xray": "abstain"
+  },
+  "flags": [
+    {
+      "name": "domain_age",
+      "severity": "medium",
+      "reason": "The domain was registered 179 days ago (under six months old)."
+    },
+    {
+      "name": "careers_page",
+      "severity": "low",
+      "reason": "No careers or jobs page was found at the usual paths."
+    }
+  ],
+  "passed_checks": [
+    { "name": "free_email_provider", "reason": "Sent from a company-owned domain." },
+    { "name": "mx_records", "reason": "The sender domain publishes mail servers." },
+    { "name": "lookalike_domain", "reason": "The sender domain matches the company name." },
+    { "name": "site_reachable", "reason": "The website responded (HTTP 200)." },
+    { "name": "site_identity", "reason": "The website names the company the offer claims." },
+    { "name": "search_presence", "reason": "Public search finds the company online." }
+  ],
+  "unverified_checks": [
+    { "name": "incorporation_age", "reason": "no incorporation date available; set OPENCORPORATES_KEY or pass one in" },
+    { "name": "claim_consistency", "reason": "no incorporation date to compare the claims against" },
+    { "name": "funding_presence", "reason": "no funding data available; being unfunded is not a risk signal" }
+  ],
+  "sources_checked": [
+    "unstop.com",
+    "www.linkedin.com",
+    "in.linkedin.com",
+    "www.naukri.com",
+    "www.indeed.com",
+    "www.glassdoor.co.in",
+    "tracxn.com",
+    "www.privateequityinternational.com",
+    "finance.yahoo.com",
+    "telescoped.com",
+    "www.reveliolabs.com",
+    "leadiq.com"
+  ],
+  "xray_card": {
+    "registered": "Not found",
+    "status": "Not found",
+    "funding": "Not found",
+    "headcount": "Not found"
+  },
+  "text_meter": "Trust: 65/100 [######----] SUSPICIOUS",
+  "conclusion": "Don't pay or share anything yet. Verify the sender and company first.",
+  "disclaimer": "OfferCheck flags risk signals. It cannot certify an offer as genuine."
+}
