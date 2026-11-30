@@ -1,5 +1,7 @@
 # OfferCheck
 
+![OfferCheck — Intern Recruitment Tool](assets/offercheck-banner.png)
+
 > **Lens tells you where text appeared. OfferCheck tells you whether to trust it.**
 
 An X-ray for job and internship offers. One pure-Python core, two front doors:
