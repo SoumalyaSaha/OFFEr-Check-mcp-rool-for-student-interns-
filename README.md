@@ -43,6 +43,25 @@ Unstop, and never collects personal information about individuals. With no
 search key, the MCP server returns queries for the host model's own web search
 and accepts the snippets back; "not found" is still not a flag.
 
+## Battle-tested outputs — side by side
+
+Live MCP runs against real company names and company-owned sender domains. These are sanitized examples: no raw offer text, full emails reduced to domains, and no ID-like numbers.
+
+| Aspect | Google | Sapphire iQ |
+|---|---|---|
+| Input | company `Google`, sender domain `google.com`, site `google.com` | company `Sapphire iQ`, sender domain `sapphireiq.in`, site `sapphireiq.in` |
+| Trust score | `100` | `65` |
+| Verdict | `Looks OK` | `Suspicious` |
+| Tally | `0 of 2 groups flagged this` | `2 of 2 groups flagged this` |
+| Votes | money abstain, identity ok, footprint ok, quality abstain, company_xray abstain | money abstain, identity risky, footprint risky, quality abstain, company_xray abstain |
+| Flags | none | `domain_age` medium — domain registered 179 days ago; `careers_page` low — no careers page at usual paths |
+| Passed checks | company-owned email, MX records, domain about 29 years old, no lookalike, site reachable, site identity, careers page, public search | company-owned email, MX records, no lookalike, site reachable, site identity, public search |
+| Could not verify | incorporation age, claim consistency, funding presence | incorporation age, claim consistency, funding presence |
+| Conclusion | "No major warning signs found, but verify the sender and company before sharing documents." | "Don't pay or share anything yet. Verify the sender and company first." |
+| Full report | [google.json](battle_tested/google.json) | [sapphire_iq.json](battle_tested/sapphire_iq.json) |
+
+Both reports carry the same disclaimer: OfferCheck flags risk signals. It cannot certify an offer as genuine.
+
 ## Install and run
 
 ```sh
